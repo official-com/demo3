@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elias Vance | A Cinematic Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & THEME
+        ========================================= */
+        :root {
+            /* Dark Mode (Default Cinematic) */
+            --bg-primary: #050507;
+            --bg-surface: #0f0f13;
+            --bg-surface-hover: #1a1a20;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent: #d4af37;
+            /* Subtle Gold */
+            --border-color: rgba(255, 255, 255, 0.08);
+            --overlay: rgba(0, 0, 0, 0.6);
+            --glow-1: rgba(212, 175, 55, 0.08);
+            --glow-2: rgba(255, 255, 255, 0.05);
+
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Inter', sans-serif;
+
+            --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8f9fa;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #f1f3f5;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --accent: #b8860b;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --overlay: rgba(255, 255, 255, 0.8);
+            --glow-1: rgba(184, 134, 11, 0.05);
+            --glow-2: rgba(0, 0, 0, 0.03);
+        }
+
+        /* =========================================
+           GLOBAL RESET
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: var(--font-serif);
+            font-weight: 500;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 5vw;
+        }
+
+        /* =========================================
+           AMBIENT BACKGROUND
+        ========================================= */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.8;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .glow-1 {
+            width: 50vw;
+            height: 50vw;
+            top: -10%;
+            left: -10%;
+            background: var(--glow-1);
+        }
+
+        .glow-2 {
+            width: 40vw;
+            height: 40vw;
+            bottom: -10%;
+            right: -10%;
+            background: var(--glow-2);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(5%, 10%) scale(1.1);
+            }
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5vw;
+            background: var(--bg-primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           OPENING SECTION
+        ========================================= */
+        .opening {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 10vh;
+        }
+
+        .opening-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .opening-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, var(--bg-primary) 100%);
+        }
+
+        .opening-content {
+            width: 100%;
+        }
+
+        .opening-content h1 {
+            font-size: clamp(4rem, 10vw, 10rem);
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .opening-tagline {
+            font-size: clamp(1.2rem, 2vw, 2rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           IDENTITY SECTION
+        ========================================= */
+        .section-pad {
+            padding: 15vh 0;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .portrait-wrapper {
+            aspect-ratio: 3/4;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .identity-content h2 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .identity-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           JOURNEY SECTION (Horizontal Blocks)
+        ========================================= */
+        .journey-wrapper {
+            display: flex;
+            gap: 4rem;
+            overflow-x: auto;
+            padding: 4rem 5vw 2rem 5vw;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .journey-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Chrome */
+
+        .journey-block {
+            min-width: 400px;
+            position: relative;
+        }
+
+        .journey-line-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .journey-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .journey-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .journey-img {
+            aspect-ratio: 16/9;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .journey-year {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .journey-block p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           PERSONALITY TRAITS
+        ========================================= */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .trait-card {
+            background: var(--bg-surface);
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .trait-card:hover {
+            transform: translateY(-10px);
+            background: var(--bg-surface-hover);
+            border-color: var(--accent);
+        }
+
+        .trait-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .trait-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           FEATURED MOMENTS
+        ========================================= */
+        .moments-grid {
+            display: grid;
+            gap: 4rem;
+        }
+
+        .moment-card {
+            position: relative;
+            aspect-ratio: 21/9;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .moment-img {
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .moment-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            color: #ffffff;
+        }
+
+        .moment-card:hover .moment-img {
+            transform: scale(1.05);
+        }
+
+        .moment-card:hover .moment-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .moment-overlay h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .moment-overlay p {
+            color: #cccccc;
+            max-width: 600px;
+        }
+
+        /* =========================================
+           QUOTE SECTION
+        ========================================= */
+        .quote-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, var(--bg-surface) 0%, var(--bg-primary) 100%);
+            z-index: -1;
+        }
+
+        .quote-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            max-width: 1000px;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 2rem;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* =========================================
+           ACHIEVEMENTS (STATS)
+        ========================================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 6vw, 6rem);
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           VISUAL GALLERY
+        ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 300px;
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* =========================================
+           PERSONAL INSIGHTS
+        ========================================= */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+
+        .insight-category {
+            margin-bottom: 3rem;
+        }
+
+        .insight-category h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pill {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            background: var(--bg-surface);
+        }
+
+        /* =========================================
+           CONTACT / FOOTER
+        ========================================= */
+        footer {
+            padding: 10vh 5vw 5vh 5vw;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 6vw, 6rem);
+            margin-bottom: 2rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            margin-bottom: 4rem;
+        }
+
+        .contact-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-primary);
+        }
+
+        /* =========================================
+           ANIMATIONS (Reveal on Scroll)
+        ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 1024px) {
+
+            .identity-grid,
+            .insights-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .moment-card {
+                aspect-ratio: 16/9;
+            }
+
+            .journey-wrapper {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-surface);
+                flex-direction: column;
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.wide,
+            .gallery-item.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .moment-overlay {
+                opacity: 1;
+                transform: translateY(0);
+                padding: 2rem;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
+            }
+
+            .moment-overlay h3 {
+                font-size: 1.8rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .journey-block {
+                min-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav id="navbar">
+        <div class="logo">VANCE.</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#identity">Identity</a>
+            <a href="#journey">Journey</a>
+            <a href="#moments">Moments</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">☾</button>
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+    </nav>
+
+    <header class="opening">
+        <div class="opening-bg">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=2500&auto=format&fit=crop"
+                alt="Cinematic Landscape">
+        </div>
+        <div class="container opening-content reveal">
+            <h1>Elias Vance</h1>
+            <p class="opening-tagline">Exploring the intersection of human psychology, visual storytelling, and absolute
+                minimalism.</p>
+        </div>
+    </header>
+
+    <section id="identity" class="section-pad container">
+        <div class="identity-grid">
+            <div class="portrait-wrapper reveal">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1500&auto=format&fit=crop"
+                    alt="Elias Vance Portrait">
+            </div>
+            <div class="identity-content reveal delay-1">
+                <span class="section-title">Who Am I</span>
+                <h2>A relentless pursuit of the essential.</h2>
+                <p>Born into a world of visual noise, my philosophy has always been anchored in subtraction. I believe
+                    that true character and profound meaning are revealed not by what we add, but by what we choose to
+                    strip away.</p>
+                <p>As a creative strategist and documentarian, I have spent the last decade profiling the unseen
+                    elements of global cultures, curating narratives that speak directly to the soul.</p>
+                <p>This space is an archive. A digital reflection of my evolving methodology, my core traits, and the
+                    milestones that have shaped my vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="section-pad">
+        <div class="container">
+            <span class="section-title reveal">The Journey</span>
+            <div class="journey-wrapper reveal delay-1">
+
+                <div class="journey-block">
+                    <div class="journey-line-container">
+                        <div class="journey-line"></div>
+                        <div class="journey-dot"></div>
+                    </div>
+                    <div class="journey-img">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop"
+                            alt="The Beginning">
+                    </div>
+                    <div class="journey-year">2014</div>
+                    <h3 class="serif">The Architecture of Silence</h3>
+                    <p>Began career studying architectural minimalism in Copenhagen, learning how physical space
+                        dictates emotional response.</p>
+                </div>
+
+                <div class="journey-block">
+                    <div class="journey-line-container">
+                        <div class="journey-line"></div>
+                        <div class="journey-dot"></div>
+                    </div>
+                    <div class="journey-img">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop"
+                            alt="The Shift">
+                    </div>
+                    <div class="journey-year">2018</div>
+                    <h3 class="serif">Visual Narratives</h3>
+                    <p>Transitioned from physical structures to digital storytelling, directing short-form documentaries
+                        for high-fashion houses.</p>
+                </div>
+
+                <div class="journey-block">
+                    <div class="journey-line-container">
+                        <div class="journey-line"></div>
+                        <div class="journey-dot"></div>
+                    </div>
+                    <div class="journey-img">
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1000&auto=format&fit=crop"
+                            alt="The Studio">
+                    </div>
+                    <div class="journey-year">2022</div>
+                    <h3 class="serif">Founding Echo</h3>
+                    <p>Established an independent creative studio dedicated to producing cinematic profiles for
+                        visionary leaders worldwide.</p>
+                </div>
+
+                <div class="journey-block" style="min-width: 200px;">
+                    <div class="journey-line-container">
+                        <div class="journey-line" style="width: 50%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container">
+        <span class="section-title reveal" style="text-align: center;">Core Attributes</span>
+        <div class="traits-grid">
+            <div class="trait-card reveal">
+                <h3 class="serif">Vision</h3>
+                <p>Seeing beyond the immediate horizon to understand the long-term impact of design and narrative.</p>
+            </div>
+            <div class="trait-card reveal delay-1">
+                <h3 class="serif">Discipline</h3>
+                <p>The rigorous, unapologetic elimination of the unnecessary in every aspect of work and life.</p>
+            </div>
+            <div class="trait-card reveal delay-2">
+                <h3 class="serif">Empathy</h3>
+                <p>Rooting every visual and structural decision in a deep understanding of human psychology.</p>
+            </div>
+            <div class="trait-card reveal">
+                <h3 class="serif">Curiosity</h3>
+                <p>A relentless drive to deconstruct the mechanics of art, technology, and cultural evolution.</p>
+            </div>
+            <div class="trait-card reveal delay-1">
+                <h3 class="serif">Precision</h3>
+                <p>An obsession with the micro-interactions, spacing, and typography that elevate good to exceptional.
+                </p>
+            </div>
+            <div class="trait-card reveal delay-2">
+                <h3 class="serif">Resilience</h3>
+                <p>Adapting to shifting paradigms while maintaining an unshakeable core design philosophy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="moments" class="section-pad container">
+        <span class="section-title reveal">Defining Moments</span>
+        <div class="moments-grid">
+            <div class="moment-card reveal">
+                <img class="moment-img"
+                    src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=2000&auto=format&fit=crop"
+                    alt="Exhibition">
+                <div class="moment-overlay">
+                    <h3 class="serif">The Void Exhibition</h3>
+                    <p>A multi-sensory gallery installation in Tokyo exploring the concept of negative space through
+                        light and sound manipulation.</p>
+                </div>
+            </div>
+            <div class="moment-card reveal">
+                <img class="moment-img"
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop"
+                    alt="Monolith">
+                <div class="moment-overlay">
+                    <h3 class="serif">Project Monolith</h3>
+                    <p>Directing the global visual rebranding for a heritage automotive brand, aligning their legacy
+                        with modern, aggressive minimalism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="container reveal">
+            <h2 class="quote-text serif">"Simplicity is not the absence of clutter, but the mastery of intention."</h2>
+            <span class="quote-author">Elias Vance</span>
+        </div>
+    </section>
+
+    <section class="section-pad container">
+        <div class="stats-grid" id="statsCounter">
+            <div class="stat-block reveal">
+                <div class="stat-number counter" data-target="12">0</div>
+                <div class="stat-label">Years Exploring</div>
+            </div>
+            <div class="stat-block reveal delay-1">
+                <div class="stat-number counter" data-target="48">0</div>
+                <div class="stat-label">Cinematic Profiles</div>
+            </div>
+            <div class="stat-block reveal delay-2">
+                <div class="stat-number counter" data-target="15">0</div>
+                <div class="stat-label">Global Awards</div>
+            </div>
+            <div class="stat-block reveal">
+                <div class="stat-number counter" data-target="3">0</div>
+                <div class="stat-label">Continents Lived</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-pad container">
+        <span class="section-title reveal">Visual Archive</span>
+        <div class="gallery-grid reveal delay-1">
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1500&auto=format&fit=crop"
+                    alt="Gallery Image 1">
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop"
+                    alt="Gallery Image 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1000&auto=format&fit=crop"
+                    alt="Gallery Image 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"
+                    alt="Gallery Image 4">
+            </div>
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1506905925224-1c4efebc3e03?q=80&w=1500&auto=format&fit=crop"
+                    alt="Gallery Image 5">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container">
+        <span class="section-title reveal">Internal Logic</span>
+        <div class="insights-grid">
+            <div class="reveal">
+                <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">The blueprint of a creative mind.</h2>
+                <p style="color: var(--text-secondary);">An overview of the tools, interests, and methodologies that
+                    form the foundation of my daily practice.</p>
+            </div>
+            <div class="reveal delay-1">
+                <div class="insight-category">
+                    <h3 class="serif">Methodology</h3>
+                    <div class="pill-container">
+                        <span class="pill">Deep Work Architecture</span>
+                        <span class="pill">Subtractive Design</span>
+                        <span class="pill">Iterative Isolation</span>
+                    </div>
+                </div>
+                <div class="insight-category">
+                    <h3 class="serif">Instruments</h3>
+                    <div class="pill-container">
+                        <span class="pill">Cinema Cameras</span>
+                        <span class="pill">Analog Film</span>
+                        <span class="pill">Figma</span>
+                        <span class="pill">WebGL</span>
+                    </div>
+                </div>
+                <div class="insight-category">
+                    <h3 class="serif">Obsessions</h3>
+                    <div class="pill-container">
+                        <span class="pill">Brutalist Architecture</span>
+                        <span class="pill">Horology</span>
+                        <span class="pill">Cinematography</span>
+                        <span class="pill">Typography History</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="contact-title serif reveal">Leave a Trace.</h2>
+        <a href="mailto:contact@eliasvance.com" class="contact-btn reveal delay-1">Initiate Dialogue</a>
+
+        <div class="footer-bottom reveal delay-2">
+            <div class="copyright">
+                &copy; 2026 Elias Vance. All rights reserved.
+            </div>
+            <div class="footer-socials">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Vimeo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Theme Switcher Logic ---
+        const themeToggle = document.getElementById('themeToggle');
+        const rootElement = document.documentElement;
+
+        // Load preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            rootElement.setAttribute('data-theme', savedTheme);
+            themeToggle.innerText = savedTheme === 'dark' ? '☀' : '☾';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = rootElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                rootElement.removeAttribute('data-theme'); // default to dark
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerText = '☀';
+            } else {
+                rootElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerText = '☾';
+            }
+        });
+
+        // --- 2. Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Trigger only once
+                }
+            });
+        }, { root: null, rootMargin: '0px 0px -100px 0px', threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- 3. Number Counter Animation ---
+        const counters = document.querySelectorAll('.counter');
+        const statsSection = document.getElementById('statsCounter');
+        let activated = false;
+
+        const countUpObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !activated) {
+                activated = true;
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const inc = target / 50; // Speed of counter
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            }
+        }, { threshold: 0.5 });
+
+        if (statsSection) countUpObserver.observe(statsSection);
+
+        // --- 4. Navbar Scroll Effect & Mobile Menu ---
+        const navbar = document.getElementById('navbar');
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+            menuBtn.innerText = navLinks.classList.contains('show') ? '✕' : '☰';
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('show');
+                menuBtn.innerText = '☰';
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+```
